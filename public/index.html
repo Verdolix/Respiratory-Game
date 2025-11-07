@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Respiratory Quiz Game</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(#87CEEB, #1E90FF);
+      font-family: sans-serif;
+    }
+    canvas { display: block; margin: auto; background: #b2e5f2; }
+    #question {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      background: white; padding: 10px 20px; border-radius: 10px;
+      font-weight: bold; box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="question">Which structure carries air to the lungs?</div>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
