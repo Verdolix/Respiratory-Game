@@ -11,17 +11,43 @@
       font-family: sans-serif;
     }
     canvas { display: block; margin: auto; background: #b2e5f2; }
-    #question {
-      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-      background: white; padding: 10px 20px; border-radius: 10px;
-      font-weight: bold; box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    #joinMenu {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: white; padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    #joinMenu input {
+      margin: 5px; padding: 8px;
+      border-radius: 8px; border: 1px solid #aaa;
+    }
+    #joinMenu button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #1E90FF;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #joinMenu button:hover {
+      background: #0b63c7;
     }
   </style>
 </head>
 <body>
-  <div id="question">Which structure carries air to the lungs?</div>
+  <div id="joinMenu">
+    <h2>Join the Game</h2>
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <input type="color" id="color" value="#ff0000"><br>
+    <button id="joinBtn">Join</button>
+  </div>
+
   <canvas id="gameCanvas" width="800" height="600"></canvas>
   <script src="/socket.io/socket.io.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
+
