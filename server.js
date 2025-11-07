@@ -10,9 +10,18 @@ let players = {};
 
 io.on("connection", (socket) => {
   console.log("A player connected:", socket.id);
-  players[socket.id] = { id: socket.id, x: 100, y: 100, name: "Player" };
 
-  io.emit("updatePlayers", players);
+  socket.on("joinGame", (data) => {
+    players[socket.id] = {
+      id: socket.id,
+      name: data.name,
+      color: data.color,
+      x: Math.random() * 700 + 50,
+      y: Math.random() * 400 + 50
+    };
+    socket.emit("setMyPlayer", players[socket.id]);
+    io.emit("updatePlayers", players);
+  });
 
   socket.on("move", (data) => {
     if (players[socket.id]) {
@@ -23,7 +32,6 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
-    console.log("Player disconnected:", socket.id);
     delete players[socket.id];
     io.emit("updatePlayers", players);
   });
